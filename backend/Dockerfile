@@ -2,14 +2,22 @@ FROM node:18-alpine
 
 WORKDIR /app
 
+# Copy package files
 COPY package*.json ./
 
-RUN npm install
+# Install ALL dependencies (including devDependencies for TypeScript build)
+RUN npm ci
 
+# Copy source code
 COPY . .
 
-RUN npm run build || npx tsc
+# Build TypeScript to JavaScript
+RUN npm run build
 
-EXPOSE 5000
+# Remove dev dependencies after build to reduce image size
+RUN npm prune --production
+
+# Railway provides PORT via environment variable
+EXPOSE ${PORT:-5000}
 
 CMD ["node", "dist/server.js"]
