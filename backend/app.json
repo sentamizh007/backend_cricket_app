@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "extra": {
+      "eas": {
+        "projectId": "7a844787-7f53-4066-a3d0-d2cc3edddca8"
+      }
+    },
+    "android": {
+      "package": "com.sentamizh.cricketscorebackend"
+    }
+  }
+}

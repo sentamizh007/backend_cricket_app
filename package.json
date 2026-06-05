@@ -1,0 +1,14 @@
+{
+  "name": "cricketscore",
+  "version": "1.0.0",
+  "description": "Monorepo for CricketScore Pro (Backend + Mobile)",
+  "scripts": {
+    "start": "concurrently \"npm run start:backend\" \"npm run start:mobile\"",
+    "start:backend": "cd backend && npm run dev",
+    "start:mobile": "cd mobile && npx expo start -c --port 8082",
+    "install:all": "npm install && cd backend && npm install && cd ../mobile && npm install"
+  },
+  "dependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

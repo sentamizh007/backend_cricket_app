@@ -1,10 +1,14 @@
 import express from 'express';
-import { getMatches, getMatch, createMatch, updateMatch, deleteMatch } from '../controllers/matchController';
+import { getMatches, getMatch, createMatch, updateMatch, deleteMatch, getLiveMatches, getUpcomingMatches, getCompletedMatches } from '../controllers/matchController';
 import { protect, authorize } from '../middleware/auth';
 import { body } from 'express-validator';
 import { validateRequest } from '../middleware/validateRequest';
 
 const router = express.Router();
+
+router.get('/live', getLiveMatches);
+router.get('/upcoming', getUpcomingMatches);
+router.get('/completed', getCompletedMatches);
 
 router.route('/')
   .get(getMatches)

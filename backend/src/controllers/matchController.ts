@@ -13,6 +13,39 @@ export const getMatches = async (req: Request, res: Response) => {
   }
 };
 
+export const getLiveMatches = async (req: Request, res: Response) => {
+  try {
+    const matches = await Match.find({ status: 'Live' })
+      .populate('teamA teamB', 'teamName')
+      .populate('tournament', 'name');
+    res.status(200).json({ success: true, count: matches.length, data: matches });
+  } catch (error: any) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+};
+
+export const getUpcomingMatches = async (req: Request, res: Response) => {
+  try {
+    const matches = await Match.find({ status: 'Upcoming' })
+      .populate('teamA teamB', 'teamName')
+      .populate('tournament', 'name');
+    res.status(200).json({ success: true, count: matches.length, data: matches });
+  } catch (error: any) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+};
+
+export const getCompletedMatches = async (req: Request, res: Response) => {
+  try {
+    const matches = await Match.find({ status: 'Completed' })
+      .populate('teamA teamB', 'teamName')
+      .populate('tournament', 'name');
+    res.status(200).json({ success: true, count: matches.length, data: matches });
+  } catch (error: any) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+};
+
 export const getMatch = async (req: Request, res: Response) => {
   try {
     const match = await Match.findById(req.params.id)
